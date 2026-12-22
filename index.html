@@ -5,32 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Canta+Baila</title>
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:system-ui;background:#0b1026;color:#fff}
-.top{padding:14px 16px 0;text-align:center}
-.logo{font-size:34px;font-weight:900} .logo span{color:#ff4d8d}
-.sub{font-size:12px;color:#cbd5ff;margin-top:2px}
-.pills{display:flex;gap:8px;overflow:auto;padding:12px 16px}
-.pill{white-space:nowrap;padding:8px 14px;border-radius:999px;background:#1e2a5a;border:1px solid #334155;font-size:13px}
-.pill.active{background:#ff4d8d;border-color:#ff4d8d}
-.card{margin:6px 16px 14px;background:#141b3d;border-radius:22px;overflow:hidden;border:1px solid #2a3566}
-.video{height:260px;background:linear-gradient(180deg,#1a2b6b,#0b1026);display:flex;align-items:center;justify-content:center;position:relative;text-align:center;padding:16px}
-.video:before{content:"🎄 ❄️ 🏔️";position:absolute;top:10px;left:0;right:0;font-size:28px;opacity:.8}
-.woman{width:110px;height:110px;border-radius:50%;background:#ff8fb3;display:flex;align-items:center;justify-content:center;font-size:58px;border:4px solid #fff}
-.song{padding:14px 16px}
-.song b{font-size:20px} .song p{margin:6px 0 0;color:#cbd5ff;font-size:13px}
-.edit{margin:0 16px;background:#fff;color:#111;border-radius:20px;padding:14px}
-.edit b{font-size:15px} .edit p{font-size:12px;color:#666;margin:4px 0 10px}
-textarea{width:100%;height:72px;border:1.5px solid #ddd;border-radius:12px;padding:10px;font-size:14px}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui;background:#0f0e2e;color:#fff;padding-bottom:20px}
+.top{text-align:center;padding:16px 16px 4px}
+.logo{font-size:36px;font-weight:900;letter-spacing:-1px} .logo i{color:#ff2d78;font-style:normal} .logo b{color:#ff2d78}
+.sub{font-size:12px;color:#c9c6ff;margin-top:4px}
+.pills{display:flex;gap:8px;overflow:auto;padding:12px 16px;scrollbar-width:none}
+.pill{white-space:nowrap;padding:9px 14px;border-radius:999px;background:#1d1b45;border:1px solid #2e2a6b;font-size:13px}
+.pill.active{background:#ff2d78;border-color:#ff2d78;font-weight:700}
+.card{margin:4px 16px;background:#17153a;border-radius:24px;overflow:hidden;border:1px solid #2e2a6b}
+.video{height:300px;position:relative;background:linear-gradient(180deg,#7aa8ff 0%,#a8c6ff 35%,#1a2a6b 55%,#0a1030 100%);overflow:hidden}
+.video:before{content:"❄️ ❄️ ❄️ ❄️ ❄️";position:absolute;top:8px;left:0;right:0;text-align:center;font-size:18px}
+.village{position:absolute;bottom:58px;left:0;right:0;text-align:center;font-size:42px;letter-spacing:2px}
+.woman{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);width:115px;height:115px;border-radius:50%;background:#ffd6c2;border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-size:62px;z-index:2}
+.live{position:absolute;top:12px;left:12px;background:#ff2d2d;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800}
+.fav{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.45);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.saved{position:absolute;bottom:0;left:0;right:0;background:#00c853;color:#fff;text-align:center;padding:8px;font-size:12px;font-weight:800}
+.song{padding:14px 16px 12px}
+.song b{font-size:22px} .song p{margin:5px 0;color:#c9c6ff;font-size:13px;line-height:1.4}
+.song .stars{color:#ffd700;font-size:13px}
+.edit{margin:14px 16px;background:#1d1b45;border-radius:22px;padding:16px;border:1px solid #2e2a6b}
+.edit b{font-size:16px} .edit p{font-size:12px;color:#b9b6ff;margin:5px 0 10px}
+textarea{width:100%;height:76px;border:none;border-radius:14px;padding:12px;font-size:14px;background:#fff;color:#111;outline:none}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.btn{flex:1;min-width:70px;padding:10px 6px;border-radius:999px;border:1px solid #e5e5e5;background:#f8f8f8;font-size:12px;text-align:center}
-.gen{margin:14px 16px 20px;background:#ff4d8d;color:#fff;border:none;width:calc(100% - 32px);padding:15px;border-radius:999px;font-size:17px;font-weight:800}
+.btn{flex:1;min-width:72px;padding:11px 6px;border-radius:999px;background:#2b2766;color:#fff;font-size:12px;text-align:center;border:1px solid #3a357f}
+.gsaved{margin:14px 16px;background:#1d1b45;border-radius:22px;padding:14px;border:1px solid #2e2a6b}
+.gsaved b{font-size:15px} .mini{display:flex;gap:10px;margin-top:12px;background:#26225e;border-radius:16px;padding:10px;align-items:center}
+.mthumb{width:64px;height:52px;border-radius:12px;background:#ff8fb3;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.gen{margin:14px 16px 0;background:#ff2d78;color:#fff;border:none;width:calc(100% - 32px);padding:16px;border-radius:999px;font-size:18px;font-weight:900}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">Canta<span>+Baila</span></div><div class="sub">Crea tu video cantando • Donde tus canciones cobran vida</div></div>
-<div class="pills"><div class="pill active">Descubrir</div><div class="pill">Bachata</div><div class="pill">Cumbia</div><div class="pill">Salsa</div><div class="pill">Navidad</div></div>
-<div class="card"><div class="video"><div class="woman">🎤</div></div><div class="song"><b>Cielito Lindo</b><p>Cuando tu me miras yo pierdo el control</p><p>⭐ 4.9 • 2.3k videos</p></div></div>
+<div class="top"><div class="logo">Canta<b>+</b>Baila</div><div class="sub">Crea tu video cantando • Donde tus canciones cobran vida</div></div>
+<div class="pills"><div class="pill active">✨ Descubrir</div><div class="pill">🎵 Bachata</div><div class="pill">💃 Cumbia</div><div class="pill">🎺 Salsa</div><div class="pill">🎄 Navidad</div></div>
+<div class="card"><div class="video"><div class="live">● EN VIVO • FESTIVAL</div><div class="fav">❤️</div><div class="village">🏠🎄🏠🎄🏠</div><div class="woman">👩‍🎤</div><div class="saved">✓ Guardado • ¡Este diseño te encantó!</div></div><div class="song"><b>Cielito Lindo</b><p>Cuando tu me miras yo pierdo el control, por tu sonrisa yo me pierdo en tu amor</p><p class="stars">⭐ 4.9 • 2.3k videos</p></div></div>
 <div class="edit"><b>Editar tu video</b><p>Escribe lo que quieres cambiar de tu video</p><textarea placeholder="Ej: Cambia el fondo a la playa al atardecer..."></textarea><div class="row"><div class="btn">✨ Efectos</div><div class="btn">🎛️ Ajustes</div><div class="btn">🎵 Música</div><div class="btn">💡 Luz</div><div class="btn">❤️ Favorito</div></div></div>
+<div class="gsaved"><b>Mis Videos Guardados</b><div class="mini"><div class="mthumb">💃</div><div><b style="font-size:14px">Bachata en vivo</b><div style="font-size:12px;color:#b9b6ff">Bachata • 3:45 • Hoy</div></div></div></div>
 <button class="gen">✨ Generar</button>
 </body>
 </html>
