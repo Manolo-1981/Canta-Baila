@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d20">
+  <meta name="description" content="Canta+Baila: crea canciones para cantar y bailar a tu manera.">
+  <title>Canta+Baila — Crea tu canción</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #fffaf5;
+      --muted: #aaa5b7;
+      --panel: rgba(31, 26, 48, .82);
+      --line: rgba(255, 255, 255, .1);
+      --pink: #ff6b9d;
+      --violet: #a78bfa;
+      --mint: #72e7c2;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 43%, rgba(114, 55, 116, .23), transparent 36%),
+        radial-gradient(ellipse at 15% 80%, rgba(79, 45, 114, .16), transparent 35%),
+        #100d20;
+    }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+
+    .app-shell {
+      width: min(1120px, calc(100% - 48px));
+      min-height: 100vh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 19px;
+      font-weight: 780;
+      letter-spacing: -.7px;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(140deg, #ff799f, #a277ff);
+      box-shadow: 0 5px 25px rgba(255, 107, 157, .24);
+      font-size: 17px;
+    }
+
+    .brand span:last-child span { color: #ff86ad; }
+
+    .header-right { display: flex; align-items: center; gap: 22px; }
+
+    .saved-link {
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.035);
+      color: #d7d1e1;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background .2s, border-color .2s;
+    }
+
+    .saved-link:hover { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.08); }
+    .saved-count { margin-left: 5px; color: var(--pink); font-weight: 750; }
+
+    main { flex: 1; padding: 35px 0 28px; }
+
+    .intro { text-align: center; }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #c2aaff;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(29px, 4vw, 42px);
+      font-weight: 760;
+      letter-spacing: -1.7px;
+      line-height: 1.15;
+    }
+
+    .subtitle { margin: 9px 0 0; color: var(--muted); font-size: 14px; }
+
+    .stage {
+      position: relative;
+      width: min(690px, 100%);
+      height: 390px;
+      margin: 7px auto 0;
+    }
+
+    .orbit {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 355px;
+      height: 355px;
+      border: 1px solid rgba(218, 180, 255, .1);
+      border-radius: 50%;
+      transform: translate(-50%, -49%);
+      pointer-events: none;
+    }
+
+    .orbit::before {
+      position: absolute;
+      inset: 25px;
+      border: 1px dashed rgba(218, 180, 255, .12);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .singer-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 248px;
+      height: 248px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(237, 112, 163, .25), rgba(151, 104, 232, .1) 54%, transparent 72%);
+      transform: translate(-50%, -49%);
+      transition: filter .35s, transform .35s;
+    }
+
+    .singer {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 220px;
+      height: 260px;
+      transform: translate(-50%, -48%);
+      filter: drop-shadow(0 13px 22px rgba(0,0,0,.24));
+      transition: filter .35s, transform .35s;
+    }
+
+    .is-generating .singer { animation: sway 1.2s ease-in-out infinite alternate; }
+    .is-generating .singer-glow { filter: brightness(1.45); transform: translate(-50%, -49%) scale(1.08); }
+
+    @keyframes sway {
+      from { transform: translate(-51%, -48%) rotate(-2deg); }
+      to { transform: translate(-49%, -48%) rotate(2deg); }
+    }
+
+    .rhythm {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      width: 88px;
+      height: 88px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid rgba(255,255,255,.23);
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.045));
+      box-shadow: inset 0 1px rgba(255,255,255,.12), 0 12px 25px rgba(0,0,0,.2);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: transform .2s, border-color .2s, box-shadow .2s, background .2s;
+    }
+
+    .rhythm:hover { transform: scale(1.08); border-color: rgba(255,255,255,.55); }
+    .rhythm[aria-pressed="true"] {
+      border: 2px solid #ff93b4;
+      background: linear-gradient(145deg, rgba(255,107,157,.36), rgba(151,104,232,.28));
+      box-shadow: 0 0 0 5px rgba(255,107,157,.1), 0 0 28px rgba(255,107,157,.27);
+    }
+
+    .rhythm-icon { font-size: 23px; line-height: 1; }
+    .rhythm-name { font-size: 11px; font-weight: 680; }
+
+    .rhythm:nth-of-type(1) { top: 28px; left: calc(50% - 44px); }
+    .rhythm:nth-of-type(2) { top: 75px; right: 91px; }
+    .rhythm:nth-of-type(3) { top: 50%; right: 28px; transform: translateY(-50%); }
+    .rhythm:nth-of-type(3):hover { transform: translateY(-50%) scale(1.08); }
+    .rhythm:nth-of-type(4) { bottom: 51px; right: 91px; }
+    .rhythm:nth-of-type(5) { bottom: 17px; left: calc(50% - 44px); }
+    .rhythm:nth-of-type(6) { bottom: 51px; left: 91px; }
+    .rhythm:nth-of-type(7) { top: 50%; left: 28px; transform: translateY(-50%); }
+    .rhythm:nth-of-type(7):hover { transform: translateY(-50%) scale(1.08); }
+    .rhythm:nth-of-type(8) { top: 75px; left: 91px; }
+
+    .composer {
+      width: min(650px, 100%);
+      margin: -1px auto 0;
+      padding: 17px 19px 16px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(44, 37, 63, .85), rgba(27, 24, 43, .9));
+      box-shadow: 0 18px 50px rgba(0,0,0,.2);
+    }
+
+    .composer-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .track-label { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+    .track-title { margin: 4px 0 0; font-size: 16px; font-weight: 700; }
+
+    .duration {
+      padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 999px;
+      color: #ddd6e8;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .duration span { color: var(--mint); }
+
+    .prompt {
+      width: 100%;
+      height: 43px;
+      margin-top: 14px;
+      padding: 0 13px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 11px;
+      outline: none;
+      background: rgba(9,8,17,.32);
+      color: var(--ink);
+      font-size: 13px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .prompt::placeholder { color: #858091; }
+    .prompt:focus { border-color: rgba(197,162,255,.65); box-shadow: 0 0 0 3px rgba(167,139,250,.1); }
+
+    .composer-actions { display: flex; gap: 10px; margin-top: 12px; }
+
+    .action {
+      min-height: 44px;
+      border: 0;
+      border-radius: 11px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 740;
+      transition: transform .16s, filter .16s, opacity .16s;
+    }
+
+    .action:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.08); }
+    .action:active:not(:disabled) { transform: translateY(0); }
+    .action:disabled { cursor: not-allowed; opacity: .46; }
+
+    .generate {
+      flex: 1;
+      background: linear-gradient(100deg, #fb6797, #a875fa);
+      box-shadow: 0 7px 22px rgba(208, 99, 185, .2);
+    }
+
+    .save {
+      min-width: 149px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.07);
+    }
+
+    .save:not(:disabled) { border-color: rgba(114,231,194,.37); color: #a8f3d9; }
+
+    .status {
+      min-height: 17px;
+      margin: 10px 0 0;
+      color: #b6afc3;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    footer {
+      min-height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #777285;
+      font-size: 11px;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 5;
+      right: 24px;
+      bottom: 24px;
+      max-width: min(360px, calc(100vw - 32px));
+      padding: 13px 17px;
+      border: 1px solid rgba(114,231,194,.3);
+      border-radius: 12px;
+      background: #201d31;
+      box-shadow: 0 12px 35px rgba(0,0,0,.35);
+      color: #c0f6e2;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: .2s ease;
+    }
+
+    .toast.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 600px) {
+      .app-shell { width: min(100% - 30px, 440px); }
+      header { height: 68px; }
+      .brand { font-size: 17px; }
+      .header-right { gap: 0; }
+      .saved-link { padding: 8px 11px; font-size: 12px; }
+      main { padding-top: 29px; }
+      .subtitle { font-size: 13px; }
+      .stage { height: 342px; margin-top: 5px; }
+      .orbit { width: 292px; height: 292px; }
+      .orbit::before { inset: 20px; }
+      .singer { width: 183px; height: 223px; }
+      .singer-glow { width: 214px; height: 214px; }
+      .rhythm { width: 73px; height: 73px; gap: 3px; }
+      .rhythm-icon { font-size: 20px; }
+      .rhythm-name { font-size: 10px; }
+      .rhythm:nth-of-type(1) { top: 14px; left: calc(50% - 36px); }
+      .rhythm:nth-of-type(2) { top: 50px; right: 48px; }
+      .rhythm:nth-of-type(3) { right: 3px; }
+      .rhythm:nth-of-type(3):hover { transform: translateY(-50%) scale(1.06); }
+      .rhythm:nth-of-type(4) { bottom: 40px; right: 48px; }
+      .rhythm:nth-of-type(5) { bottom: 7px; left: calc(50% - 36px); }
+      .rhythm:nth-of-type(6) { bottom: 40px; left: 48px; }
+      .rhythm:nth-of-type(7) { left: 3px; }
+      .rhythm:nth-of-type(7):hover { transform: translateY(-50%) scale(1.06); }
+      .rhythm:nth-of-type(8) { top: 50px; left: 48px; }
+      .composer { padding: 15px 14px 13px; }
+      .save { min-width: 126px; }
+      .action { font-size: 12px; }
+      footer { min-height: 40px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <a class="brand" href="#" aria-label="Canta más Baila, inicio">
+        <span class="brand-mark" aria-hidden="true">♫</span>
+        <span>Canta<span>+</span>Baila</span>
+      </a>
+      <div class="header-right">
+        <button class="saved-link" id="savedLink" type="button" aria-label="Ver canciones guardadas">
+          ♡ Mis canciones <span class="saved-count" id="savedCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Tu música, tu movimiento</p>
+        <h1 id="page-title">¿Qué vamos a bailar hoy?</h1>
+        <p class="subtitle">Elige un ritmo y crea una canción hecha para ti.</p>
+      </section>
+
+      <section class="stage" id="stage" aria-label="Elige un ritmo">
+        <div class="orbit" aria-hidden="true"></div>
+        <div class="singer-glow" aria-hidden="true"></div>
+        <svg class="singer" viewBox="0 0 240 280" role="img" aria-label="Ilustración de una cantante con micrófono">
+          <defs>
+            <linearGradient id="hair" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#ffbf9d"/>
+              <stop offset=".58" stop-color="#ff738e"/>
+              <stop offset="1" stop-color="#bd5a91"/>
+            </linearGradient>
+            <linearGradient id="dress" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#ff91a7"/>
+              <stop offset="1" stop-color="#ad71e9"/>
+            </linearGradient>
+            <linearGradient id="skin" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#ffd1ad"/>
+              <stop offset="1" stop-color="#e99a83"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="121" cy="266" rx="66" ry="9" fill="#080713" opacity=".3"/>
+          <path d="M66 233c9-29 15-49 32-57h44c20 8 28 31 34 66l-8 19H68z" fill="url(#dress)"/>
+          <path d="M102 171c1 17 10 26 24 26 13 0 22-11 23-26l-5-17h-38z" fill="url(#skin)"/>
+          <path d="M90 105c-2-29 13-49 38-49 27 0 40 22 36 52l-8 40c-5 20-20 33-34 33-15 0-30-14-35-33z" fill="url(#hair)"/>
+          <path d="M92 117c5-18 17-28 33-31 16-2 26 4 39 15l-4 44c-3 21-18 38-37 38-20 0-34-18-36-40z" fill="url(#skin)"/>
+          <path d="M90 116c7-21 25-35 47-34 12 0 21 5 31 15-2-24-18-42-42-42-28 0-46 21-43 50l7 27 5-16z" fill="url(#hair)"/>
+          <path d="M95 105c-11 16-16 31-13 50l-15 17c-8-20-9-42-3-63 7-24 23-42 44-50z" fill="#f78091"/>
+          <path d="M157 92c18 16 24 39 17 62l-11 20-7-27 4-23z" fill="#d96896"/>
+          <path d="M108 124c5-4 10-4 14 0M137 124c5-4 10-4 14 0" fill="none" stroke="#57394c" stroke-linecap="round" stroke-width="2.5"/>
+          <ellipse cx="116" cy="131" rx="2.3" ry="3" fill="#382536"/>
+          <ellipse cx="144" cy="131" rx="2.3" ry="3" fill="#382536"/>
+          <path d="M124 147q8 6 16 0" fill="none" stroke="#b65c70" stroke-linecap="round" stroke-width="2"/>
+          <path d="M82 201c-19 9-30 27-29 43l18 1 32-29M161 199c16 9 23 19 24 34" fill="none" stroke="url(#skin)" stroke-linecap="round" stroke-width="15"/>
+          <path d="M181 230c4-18 1-37-4-48" fill="none" stroke="#d8c8ed" stroke-linecap="round" stroke-width="5"/>
+          <rect x="169" y="158" width="18" height="41" rx="9" transform="rotate(-13 169 158)" fill="#d8c8ed"/>
+          <path d="M169 166l17-4M171 173l17-4" stroke="#9382b5" stroke-linecap="round" stroke-width="2"/>
+          <circle cx="124" cy="185" r="3" fill="#ffe59e"/>
+          <path d="M113 82c-1-8 1-15 5-21M125 80c0-10 4-17 10-22M138 81c3-8 9-13 16-15" fill="none" stroke="#ffd1ac" stroke-linecap="round" stroke-width="3"/>
+        </svg>
+
+        <button class="rhythm" type="button" data-rhythm="Descubrir" aria-pressed="true"><span class="rhythm-icon">✦</span><span class="rhythm-name">Descubrir</span></button>
+        <button class="rhythm" type="button" data-rhythm="Bachata" aria-pressed="false"><span class="rhythm-icon">💃</span><span class="rhythm-name">Bachata</span></button>
+        <button class="rhythm" type="button" data-rhythm="Vals" aria-pressed="false"><span class="rhythm-icon">🌙</span><span class="rhythm-name">Vals</span></button>
+        <button class="rhythm" type="button" data-rhythm="Cueca" aria-pressed="false"><span class="rhythm-icon">🌼</span><span class="rhythm-name">Cueca</span></button>
+        <button class="rhythm" type="button" data-rhythm="Tango" aria-pressed="false"><span class="rhythm-icon">🌹</span><span class="rhythm-name">Tango</span></button>
+        <button class="rhythm" type="button" data-rhythm="Cumbia" aria-pressed="false"><span class="rhythm-icon">☀️</span><span class="rhythm-name">Cumbia</span></button>
+        <button class="rhythm" type="button" data-rhythm="Salsa" aria-pressed="false"><span class="rhythm-icon">🔥</span><span class="rhythm-name">Salsa</span></button>
+        <button class="rhythm" type="button" data-rhythm="Navidad" aria-pressed="false"><span class="rhythm-icon">🎄</span><span class="rhythm-name">Navidad</span></button>
+      </section>
+
+      <section class="composer" aria-label="Crea tu canción">
+        <div class="composer-top">
+          <div>
+            <div class="track-label">Tu próxima canción</div>
+            <div class="track-title" id="trackTitle">Una sorpresa para bailar</div>
+          </div>
+          <div class="duration"><span>●</span> 25 segundos</div>
+        </div>
+        <input class="prompt" id="prompt" type="text" maxlength="120" placeholder="¿De qué quieres que trate? (opcional)" aria-label="Tema de la canción, opcional">
+        <div class="composer-actions">
+          <button class="action generate" id="generate" type="button">✦ &nbsp; Generar canción</button>
+          <button class="action save" id="save" type="button" disabled>♡ &nbsp; Guardar 25s</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite">Elige tu ritmo favorito para empezar.</p>
+      </section>
+    </main>
+
+    <footer>Hecho para cantar, bailar y compartir ✨</footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const rhythmButtons = [...document.querySelectorAll(".rhythm")];
+      const stage = document.getElementById("stage");
+      const title = document.getElementById("trackTitle");
+      const prompt = document.getElementById("prompt");
+      const generateButton = document.getElementById("generate");
+      const saveButton = document.getElementById("save");
+      const status = document.getElementById("status");
+      const savedCount = document.getElementById("savedCount");
+      const savedLink = document.getElementById("savedLink");
+      const toast = document.getElementById("toast");
+      const storageKey = "cantabaila-saved-songs";
+      let selectedRhythm = "Descubrir";
+      let latestSong = null;
+      let generationTimer;
+      let toastTimer;
+
+      function getSavedSongs() {
+        try {
+          const songs = JSON.parse(localStorage.getItem(storageKey) || "[]");
+          return Array.isArray(songs) ? songs : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function updateSavedCount() {
+        savedCount.textContent = String(getSavedSongs().length);
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("visible"), 2600);
+      }
+
+      rhythmButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          rhythmButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+          selectedRhythm = button.dataset.rhythm;
+          if (!latestSong) title.textContent = selectedRhythm === "Descubrir"
+            ? "Una sorpresa para bailar"
+            : `Un ${selectedRhythm.toLowerCase()} para ti`;
+          status.textContent = `Ritmo elegido: ${selectedRhythm}. Cuéntanos de qué va tu canción.`;
+        });
+      });
+
+      generateButton.addEventListener("click", () => {
+        clearTimeout(generationTimer);
+        latestSong = null;
+        saveButton.disabled = true;
+        generateButton.disabled = true;
+        generateButton.textContent = "♪  Preparando tu canción…";
+        stage.classList.add("is-generating");
+        status.textContent = "La cantante está calentando la voz…";
+
+        generationTimer = setTimeout(() => {
+          const idea = prompt.value.trim();
+          const rhythm = selectedRhythm === "Descubrir" ? "Tu mezcla sorpresa" : selectedRhythm;
+          latestSong = {
+            id: Date.now(),
+            title: idea ? `Canción sobre ${idea}` : `${rhythm} para bailar`,
+            rhythm: selectedRhythm,
+            idea,
+            duration: 25,
+            savedAt: new Date().toISOString()
+          };
+          title.textContent = latestSong.title;
+          stage.classList.remove("is-generating");
+          generateButton.disabled = false;
+          generateButton.innerHTML = "✦ &nbsp; Generar otra";
+          saveButton.disabled = false;
+          status.textContent = "¡Lista para bailar! Tu canción dura 25 segundos.";
+        }, 1300);
+      });
+
+      saveButton.addEventListener("click", () => {
+        if (!latestSong) return;
+        try {
+          const songs = getSavedSongs();
+          songs.unshift(latestSong);
+          localStorage.setItem(storageKey, JSON.stringify(songs));
+          updateSavedCount();
+          saveButton.disabled = true;
+          saveButton.innerHTML = "♥ &nbsp; Guardada";
+          status.textContent = "Guardada en este dispositivo.";
+          showToast("♡ Canción guardada en Mis canciones");
+        } catch {
+          status.textContent = "No se pudo guardar. Revisa el almacenamiento de tu navegador.";
+        }
+      });
+
+      savedLink.addEventListener("click", () => {
+        const songs = getSavedSongs();
+        if (songs.length === 0) {
+          showToast("Tus canciones guardadas aparecerán aquí.");
+          return;
+        }
+        showToast(`Guardadas: ${songs.map((song) => song.title).join(" · ")}`);
+      });
+
+      updateSavedCount();
+    })();
+  </script>
+</body>
+</html>
