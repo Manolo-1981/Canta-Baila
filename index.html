@@ -5,132 +5,93 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Canta - Baila</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-  body{background:#f7f7f7;display:flex;justify-content:center}
-  .app{width:100%;max-width:420px;background:#fff;min-height:100vh;padding:16px 16px 10px}
-  /* ENCABEZAMIENTO */
-  header{text-align:center;padding:8px 0 12px}
-  header h1{font-size:32px;color:#000;font-weight:900;letter-spacing:1px}
-  header p{font-size:12px;color:#888;margin-top:2px}
-  /* FOTO */
-  .foto-box{border:2px dashed #ff4d8d;border-radius:16px;padding:10px;text-align:center;background:#fff5f8}
-  .foto-box img{width:100%;border-radius:12px;max-height:240px;object-fit:cover;display:none}
-  .btn{width:100%;padding:13px;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer}
-  .btn-rosa{background:#ff2e7e;color:#fff}
-  .btn-gris{background:#eee;color:#333;margin-top:8px}
-  .btn-outline{background:#fff;border:2px solid #ff2e7e;color:#ff2e7e;margin-top:8px}
-  /* MODOS */
-  h3{font-size:15px;margin:16px 0 8px}
-  .modos{display:flex;gap:8px}
-  .modos button{flex:1;padding:12px 4px;border:2px solid #ddd;background:#fff;border-radius:12px;font-weight:700;cursor:pointer}
-  .modos button.active{border-color:#ff2e7e;background:#ffe6ef;color:#ff2e7e}
-  /* RITMOS */
-  .ritmos{display:flex;gap:8px;flex-wrap:wrap}
-  .ritmos button{padding:9px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer}
-  .ritmos button.active{background:#ff2e7e;color:#fff;border-color:#ff2e7e}
-  /* INPUTS */
-  input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-top:8px;font-size:14px}
-  textarea{height:70px;resize:none}
-  .duracion{text-align:center;background:#fff0f5;padding:10px;border-radius:12px;margin-top:12px;font-weight:800;color:#ff2e7e}
-  .guardados{margin-top:16px;border-top:1px solid #eee;padding-top:10px}
-  .video-card{display:flex;gap:10px;background:#f9f9f9;padding:10px;border-radius:12px;margin-top:10px;align-items:center}
-  .video-card img{width:70px;height:70px;object-fit:cover;border-radius:10px}
-  .video-card small{color:#888}
-  .acciones{display:flex;gap:6px;margin-top:6px}
-  .acciones button{padding:6px 10px;border-radius:20px;border:1px solid #ddd;background:#fff;font-size:12px;cursor:pointer}
-  /* PIE */
-  footer{text-align:center;padding:14px 0 6px}
-  footer .mvb{font-size:14px;color:#000;font-weight:900;letter-spacing:3px}
-  footer p{font-size:10px;color:#999;margin-top:2px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#ffeef5;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;background:#fff;min-height:100vh;padding:16px}
+header{text-align:center;padding:6px 0 10px}
+header h1{font-size:38px;font-weight:900;color:#000}
+header h1 span{color:#ff2e7e;font-style:italic}
+header p{font-size:13px;color:#ff2e7e;font-weight:700}
+.foto{border:2px dashed #ff8fb8;border-radius:18px;padding:10px;text-align:center;background:#fff5f8}
+.foto img{width:100%;height:220px;object-fit:cover;border-radius:12px;display:none}
+.foto p{font-size:13px;color:#777;margin:8px 0}
+.btn{width:100%;padding:13px;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer}
+.btn-rosa{background:#ff2e7e;color:#fff}
+.btn-borde{background:#fff;border:2px solid #ff2e7e;color:#ff2e7e;margin-top:8px}
+h3{font-size:14px;margin:16px 0 8px}
+.modos{display:flex;gap:8px}
+.modos button{flex:1;padding:11px 4px;border:2px solid #ddd;background:#fff;border-radius:14px;font-weight:700;cursor:pointer;font-size:13px}
+.modos button.active{border-color:#ff2e7e;background:#ffe6ef;color:#ff2e7e}
+.estilos{display:flex;gap:10px;overflow-x:auto;padding:4px}
+.estilo{text-align:center;min-width:62px;cursor:pointer}
+.estilo .circulo{width:58px;height:58px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-size:26px;border:3px solid transparent}
+.estilo.active .circulo{border-color:#ff2e7e}
+.estilo span{font-size:11px}
+input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-top:6px;font-size:14px}
+textarea{height:64px;resize:none}
+.duracion{background:#fff0f5;border-radius:12px;padding:10px;text-align:center;margin-top:12px;font-size:13px;font-weight:700;color:#333}
+.duracion b{color:#ff2e7e}
+.guardados{margin-top:16px;border-top:1px solid #eee;padding-top:10px}
+.card{display:flex;gap:10px;background:#f9f9f9;padding:10px;border-radius:12px;margin-top:10px;align-items:center}
+.card img{width:70px;height:70px;object-fit:cover;border-radius:10px}
+.card small{color:#888;font-size:12px}
+.acciones{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.acciones button{padding:6px 9px;border-radius:20px;border:1px solid #ddd;background:#fff;font-size:11px;cursor:pointer}
+footer{text-align:center;padding:16px 0 6px}
+footer .mvb{font-size:15px;color:#000;font-weight:900;letter-spacing:4px}
+footer p{font-size:10px;color:#999;margin-top:2px}
 </style>
 </head>
 <body>
 <div class="app">
+<header><h1>Canta <span>- Baila</span></h1><p>✨ Tu video musical de Navidad ✨</p></header>
 
-  <header>
-    <h1>Canta - Baila</h1>
-    <p>Canta, Baila y Brilla ✨</p>
-  </header>
-
-  <!-- FOTO -->
-  <div class="foto-box">
-    <img id="preview">
-    <p id="fotoTexto">📸 Sube tu foto para encuadrarla</p>
-    <input type="file" id="inputFoto" accept="image/*" hidden>
-    <button class="btn btn-rosa" onclick="document.getElementById('inputFoto').click()">Subir Foto</button>
-    <button class="btn btn-outline" onclick="alert('Mueve y agranda la foto para encuadrar la cara')">✂️ Encuadrar Foto</button>
-  </div>
-
-  <!-- MODOS -->
-  <h3>¿Qué quieres que haga?</h3>
-  <div class="modos">
-    <button onclick="seleccionar(this,'modos')">🎤<br>Solo Canto</button>
-    <button onclick="seleccionar(this,'modos')">💃<br>Solo Baile</button>
-    <button class="active" onclick="seleccionar(this,'modos')">🎤💃<br>Canto y Baile</button>
-  </div>
-
-  <!-- RITMOS -->
-  <h3>Elige tu Ritmo</h3>
-  <div class="ritmos">
-    <button onclick="seleccionar(this,'ritmos')">Bachata</button>
-    <button onclick="seleccionar(this,'ritmos')">Merengue</button>
-    <button onclick="seleccionar(this,'ritmos')">Cumbia</button>
-    <button onclick="seleccionar(this,'ritmos')">Rancheras</button>
-    <button class="active" onclick="seleccionar(this,'ritmos')">🎄 Navidad</button>
-  </div>
-
-  <!-- TEMA Y LETRA -->
-  <h3>Tema de la Canción</h3>
-  <input type="text" placeholder="Ej: Amor en Navidad, fiesta familiar...">
-  <h3>Letra de la Canción</h3>
-  <textarea placeholder="Escribe o pega la letra aquí..."></textarea>
-  <h3>¿Qué quieres cambiar?</h3>
-  <input type="text" placeholder="Ej: Que cante sonriendo, con gorro de Navidad">
-
-  <div class="duracion">⏱️ 15s + 10s Extensión = 25s Total</div>
-
-  <button class="btn btn-rosa" style="margin-top:12px" onclick="generar()">✨ Generar Video</button>
-  <p id="estado" style="text-align:center;margin-top:8px;color:#888;font-size:13px"></p>
-
-  <!-- GUARDADOS -->
-  <div class="guardados">
-    <h3>🎬 Mis Videos Guardados</h3>
-    <div class="video-card">
-      <img src="https://via.placeholder.com/70">
-      <div>
-        <b>Cielito Lindo - Versión Navidad</b><br>
-        <small>Hoy • 00:25 • Guardado ✅</small>
-        <div class="acciones">
-          <button>Ver</button><button>Compartir WhatsApp</button><button>Descargar</button><button>Borrar</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <footer>
-    <div class="mvb">MVB</div>
-    <p>CANTA • BAILA • BRILLA</p>
-  </footer>
-
+<div class="foto">
+<img id="preview"><p id="fotoTexto">Sube tu foto para empezar a generar tu video</p>
+<input type="file" id="inputFoto" accept="image/*" hidden>
+<button class="btn btn-rosa" onclick="document.getElementById('inputFoto').click()">📸 Subir Foto</button>
+<button class="btn btn-borde" onclick="alert('Mueve y agranda la foto para encuadrar la cara')">✂️ Encuadrar Foto</button>
 </div>
 
+<h3>¿Qué quieres que haga?</h3>
+<div class="modos">
+<button onclick="sel(this,'modos')">🎤 Solo Canto</button>
+<button onclick="sel(this,'modos')">💃 Solo Baile</button>
+<button class="active" onclick="sel(this,'modos')">🎤💃 Canto y Baile</button>
+</div>
+
+<h3>Elige tu Estilo Musical</h3>
+<div class="estilos">
+<div class="estilo" onclick="sel(this,'estilos')"><div class="circulo">🎵</div><span>Bachata</span></div>
+<div class="estilo" onclick="sel(this,'estilos')"><div class="circulo">🥁</div><span>Merengue</span></div>
+<div class="estilo" onclick="sel(this,'estilos')"><div class="circulo">🎺</div><span>Cumbia</span></div>
+<div class="estilo" onclick="sel(this,'estilos')"><div class="circulo">🤠</div><span>Rancheras</span></div>
+<div class="estilo active" onclick="sel(this,'estilos')"><div class="circulo">🎄</div><span>Navidad</span></div>
+</div>
+
+<h3>Tema de la Canción</h3>
+<input placeholder="Ej: Amor en Navidad, fiesta familiar...">
+<h3>Letra de la Canción</h3>
+<textarea placeholder="Escribe o pega la letra aquí..."></textarea>
+<h3>¿Qué quieres cambiar?</h3>
+<input placeholder="Ej: Que cante sonriendo, con gorro de Navidad">
+
+<div class="duracion">⏱️ Canto 15s + Baile 15s + 10s Extensión = <b>25s Total</b></div>
+<button class="btn btn-rosa" style="margin-top:12px" onclick="generar()">✨ Generar Video - 25s</button>
+<p id="estado" style="text-align:center;margin-top:8px;color:#888;font-size:13px"></p>
+
+<div class="guardados">
+<h3>🎬 Mis Videos Guardados</h3>
+<div class="card"><img src="https://via.placeholder.com/70"><div><b>Navidad - Cielito Lindo</b><br><small>Hoy • 0:25 • Canto y Baile</small><div class="acciones"><button>Ver</button><button>WhatsApp</button><button>Descargar</button><button>Borrar</button></div></div></div>
+<div class="card"><img src="https://via.placeholder.com/70"><div><b>Navidad - Amor en Navidad</b><br><small>Ayer • 0:25 • Canto y Baile</small><div class="acciones"><button>Ver</button><button>WhatsApp</button><button>Descargar</button><button>Borrar</button></div></div></div>
+</div>
+
+<footer><div class="mvb">MVB</div><p>CANTA • BAILA • BRILLA</p></footer>
+</div>
 <script>
-function seleccionar(btn,grupo){
-  document.querySelectorAll('.'+grupo+' button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-}
-document.getElementById('inputFoto').addEventListener('change',function(e){
-  const file=e.target.files[0]; if(!file) return;
-  const url=URL.createObjectURL(file);
-  const img=document.getElementById('preview');
-  img.src=url; img.style.display='block';
-  document.getElementById('fotoTexto').innerText='Foto lista para encuadrar ✅';
-});
-function generar(){
-  const est=document.getElementById('estado');
-  est.innerText='Generando tu video... 0% al 100% ⏳';
-  setTimeout(()=>{ est.innerText='Video guardado ✅ en Mis Videos Guardados - 00:25'; },2000);
-}
+function sel(btn,grupo){document.querySelectorAll('.'+grupo+' button, .'+grupo+' .estilo').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+document.getElementById('inputFoto').addEventListener('change',function(e){const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);const img=document.getElementById('preview');img.src=u;img.style.display='block';document.getElementById('fotoTexto').innerText='Foto lista para encuadrar ✅';});
+function generar(){const s=document.getElementById('estado');s.innerText='Generando tu video... 0% al 100% ⏳';setTimeout(()=>{s.innerText='Video guardado ✅ en Mis Videos Guardados - 00:25';},2000);}
 </script>
 </body>
 </html>
